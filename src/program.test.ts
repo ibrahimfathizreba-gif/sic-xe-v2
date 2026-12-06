@@ -6,6 +6,7 @@ import { CPU } from './sicxe/cpu.ts';
 import { Memory } from './sicxe/memory.ts';
 import { Registers, toSigned24 } from './sicxe/registers.ts';
 import { EXAMPLES } from './sicxe/examples.ts';
+import { Decoder } from './sicxe/decoder.ts';
 
 test('raw hex: the handout decode exercises disassemble to the right instructions', () => {
   const built = fromHex('4B101036 290000 010003 75101000 A004 B440', '0');
@@ -19,6 +20,34 @@ test('raw hex: the handout decode exercises disassemble to the right instruction
     ['A004', 'COMPR A, S'],
     ['B440', 'CLEAR S'],
   ]);
+});
+
+test('raw hex: standard SIC codes (n = i = 0) are always 3 bytes, even when an address bit sits where e would be', () => {
+  // Lecture 13 examples: STA BUFFER = 0C1039, STA BUFFER,X = 0C9039, LDA FIRST = 001009, STA SECOND = 0C1006, plus an address with bits 13 and 14 set
+  const built = fromHex('0C1039 0C9039 001009 0C1006 0C6000', '0');
+  assert.equal(built.errors.length, 0);
+  const text = built.program!.lines.map((l) => [l.code, l.text]);
+  assert.deepEqual(text, [
+    ['0C1039', 'STA 0x1039'],
+    ['0C9039', 'STA 0x1039,X'],
+    ['001009', 'LDA 0x1009'],
+    ['0C1006', 'STA 0x1006'],
+    ['0C6000', 'STA 0x6000'],
+  ]);
+});
+
+test('raw hex: a standard SIC indexed instruction adds X to the 15-bit address', () => {
+  const mem = new Memory(), regs = new Registers();
+  const p = fromHex('0C9039', '0').program!;
+  p.load(mem, regs);
+  regs.set('X', 3);
+  const d = Decoder.decode(0, mem, regs);
+  assert.equal(d.format, 3);
+  assert.equal(d.length, 3);
+  assert.equal(d.addressingMode, 'standard_sic');
+  assert.equal(d.x, 1);
+  assert.equal(d.dispOrAddr, 0x1039);
+  assert.equal(d.targetAddress, 0x103c);
 });
 
 test('raw hex: loads at the given address and runs', () => {

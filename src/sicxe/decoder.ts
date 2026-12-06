@@ -101,13 +101,16 @@ export class Decoder {
     const b = (byte1 >> 6) & 1;
     const p = (byte1 >> 5) & 1;
     const e = (byte1 >> 4) & 1;
+    // n = i = 0 is a standard SIC instruction: op(8) | x(1) | address(15), always 3 bytes.
+    // Its b, p and e positions are just address bits, so they must not be read as flags.
+    const sic = n === 0 && i === 0;
 
-    if (b === 1 && p === 1) {
+    if (!sic && b === 1 && p === 1) {
       const rawBytesHex = [byte0, byte1].map((b) => b.toString(16).padStart(2, '0').toUpperCase()).join('');
       throw new IllegalInstructionException(pc, rawBytesHex, 'b=1 and p=1 together is illegal');
     }
 
-    const fmt: InstructionFormat = e === 1 ? 4 : 3;
+    const fmt: InstructionFormat = !sic && e === 1 ? 4 : 3;
     const length = fmt === 4 ? 4 : 3;
 
     const rawBytes: number[] = [byte0, byte1];
@@ -118,7 +121,9 @@ export class Decoder {
     const rawBytesHex = rawBytes.map((b) => b.toString(16).padStart(2, '0').toUpperCase()).join('');
 
     let dispOrAddr = 0;
-    if (fmt === 3) {
+    if (sic) {
+      dispOrAddr = ((byte1 & 0x7f) << 8) | rawBytes[2];
+    } else if (fmt === 3) {
       dispOrAddr = ((byte1 & 0x0f) << 8) | rawBytes[2];
     } else {
       dispOrAddr = ((byte1 & 0x0f) << 16) | (rawBytes[2] << 8) | rawBytes[3];
@@ -129,9 +134,9 @@ export class Decoder {
     let targetAddress = 0;
     let taFormula = '';
 
-    if (n === 0 && i === 0) {
+    if (sic) {
       // Standard SIC mode: lower 15 bits
-      const addr15 = ((byte1 & 0x7f) << 8) | rawBytes[2];
+      const addr15 = dispOrAddr;
       targetAddress = addr15;
       taFormula = `SIC standard 15-bit: 0x${addr15.toString(16).padStart(4, '0').toUpperCase()}`;
       if (x === 1) {
@@ -193,6 +198,10 @@ export class Decoder {
       operandStr = `#${targetAddress}`;
     } else if (addressingMode === 'indirect') {
       operandStr = `@0x${formatHex20(targetAddress)}`;
+    } else if (sic) {
+      // Show the address field itself, as written in the source (STA BUFFER,X)
+      operandStr = `0x${dispOrAddr.toString(16).padStart(4, '0').toUpperCase()}`;
+      if (x === 1) operandStr += ',X';
     } else {
       operandStr = `0x${formatHex20(targetAddress)}`;
       if (x === 1) operandStr += ',X';
@@ -211,9 +220,9 @@ export class Decoder {
       n,
       i,
       x,
-      b,
-      p,
-      e,
+      b: sic ? 0 : b,
+      p: sic ? 0 : p,
+      e: sic ? 0 : e,
       dispOrAddr,
       targetAddress,
       taFormula,

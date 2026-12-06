@@ -480,7 +480,7 @@ export default function App() {
                     <div className="dec">
                       {fmt34 ? (
                         <div className="flags" dir="ltr">
-                          {FLAGS.map(([f, en, ar]) => <div key={f} className={'fl' + (shown[f] ? ' on' : '')}>{f}={shown[f] ?? 0}<small>{T(en, ar)}</small></div>)}
+                          {FLAGS.filter(([f]) => shown.addressingMode !== 'standard_sic' || f === 'n' || f === 'i' || f === 'x').map(([f, en, ar]) => <div key={f} className={'fl' + (shown[f] ? ' on' : '')}>{f}={shown[f] ?? 0}<small>{T(en, ar)}</small></div>)}
                         </div>
                       ) : <p className="hint" dir="ltr">{shown.format === 2 ? `r1 = ${shown.r1 ?? ''}, r2 = ${shown.r2 ?? ''}` : 'Format 1'}</p>}
                       <p className="formula" dir="ltr">

@@ -301,6 +301,14 @@ export function fieldsOf(d: DecodedInstruction): Field[] {
     const b1 = d.rawBytes[1] ?? 0;
     return [{ name: 'opcode', bits: bin(d.opcode, 8), tone: 'op' }, { name: 'r1', bits: bin(b1 >> 4, 4), tone: 'reg' }, { name: 'r2', bits: bin(b1 & 15, 4), tone: 'reg' }];
   }
+  if (d.addressingMode === 'standard_sic') {
+    // Standard SIC layout: op(8) | x(1) | address(15)
+    return [
+      { name: 'opcode', bits: bin(d.opcode, 8), tone: 'op' },
+      { name: 'x', bits: String(d.x ?? 0), tone: 'x' },
+      { name: 'address', bits: bin(d.dispOrAddr ?? 0, 15), tone: 'disp' },
+    ];
+  }
   return [
     { name: 'opcode', bits: bin(d.opcode >> 2, 6), tone: 'op' },
     { name: 'n', bits: String(d.n ?? 0), tone: 'ni' }, { name: 'i', bits: String(d.i ?? 0), tone: 'ni' },
