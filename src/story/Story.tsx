@@ -441,8 +441,8 @@ export default function StoryPage({ lang, setLang, onOpenLab }: Props) {
   const chLoader = useMemo(() => (
     <section className="st-ch" {...layer(CH.LOADER)}>
       <div className="st-copy st-tl slim">
-        <Head h={tx(T.loader.h)} m={tx(T.loader.m)} a={0.1} />
-        <p className="st-p sb" style={when(0.16, 0.97)}><Rich s={tx(T.loader.p)} /></p>
+        <Head h={tx(T.loader.h)} m={tx(T.loader.m)} a={0.1} z={2} />
+        <p className="st-p sb" style={when(0.16, 2)}><Rich s={tx(T.loader.p)} /></p>
       </div>
     </section>
   ), [...shared, ch === CH.LOADER]); // eslint-disable-line react-hooks/exhaustive-deps
