@@ -28,6 +28,10 @@ function Rich({ s }: { s: string }) {
   return <>{s.split('`').map((part, i) => (i % 2 ? <code key={i} dir="ltr">{part}</code> : part))}</>;
 }
 
+// Keep a left-to-right piece (between U+2066 and U+2069, e.g. "b = p = 0") on one line: a line break inside it
+// would put "b = p" at the end of one line and "= 0" at the start of the next, out of reading order.
+const nb = (s: string) => s.replace(/\u2066([^\u2069]*)\u2069/g, (_m, x: string) => '\u2066' + x.replace(/ /g, '\u00a0') + '\u2069');
+
 // A headline in two voices: what we say (serif) and what the machine sees (mono)
 function Head({ h, m, a = 0.02, z = 0.97, as: As = 'h2' }: { h: string; m?: string; a?: number; z?: number; as?: 'h1' | 'h2' }) {
   return (
@@ -187,7 +191,8 @@ export default function StoryPage({ lang, setLang, onOpenLab }: Props) {
       const tg = e.target;
       if (tg instanceof HTMLInputElement || tg instanceof HTMLTextAreaElement || tg instanceof HTMLSelectElement) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
-      const onButton = tg instanceof HTMLButtonElement && !tg.closest('.st-index'); // the chapter index must not swallow Space
+      // the chapter index and the line chips must not swallow Space: after clicking one, Space still means 'next'
+      const onButton = tg instanceof HTMLButtonElement && !tg.closest('.st-index, .st-pick');
       if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === 'ArrowRight' || (e.key === ' ' && !e.shiftKey && !onButton)) { e.preventDefault(); go(1); }
       else if (e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'ArrowLeft' || (e.key === ' ' && e.shiftKey && !onButton)) { e.preventDefault(); go(-1); }
       else if (e.key === 'Home') { e.preventDefault(); jump(0); }
@@ -332,7 +337,7 @@ export default function StoryPage({ lang, setLang, onOpenLab }: Props) {
         {seen.map((s) => <div key={s.name} className={'row' + (s.line === k1 ? ' cur' : '')}><span>{s.name}</span><span>{hex(s.address)}</span></div>)}
         {!seen.length && <div className="row todo" dir={lang === 'ar' ? 'rtl' : 'ltr'}><span>{tx(T.pass1.empty)}</span></div>}
       </div></div>
-      {k1 >= 0 && <p key={k1} className="st-cap st-bc sb" style={when(0.13, 0.985, 0.02)}>{k1 === n - 1 && ch === CH.PASS1 ? story.p1done : story.lines[k1].say}</p>}
+      {k1 >= 0 && <p key={k1} className="st-cap st-bc sb" style={when(0.13, 0.985, 0.02)}>{nb(k1 === n - 1 && ch === CH.PASS1 ? story.p1done : story.lines[k1].say)}</p>}
       <div ref={pin('r:cursor')} className="st-pin st-tag cy sb" style={when(0.12, 0.985, 0.03)}><span dir="ltr">LOCCTR <b ref={locTag}>0000</b></span></div>
     </section>
   ), [...shared, ch === CH.PASS1, k1]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -346,11 +351,11 @@ export default function StoryPage({ lang, setLang, onOpenLab }: Props) {
       </div>
       <div className="st-step st-tr sb" style={when(0.04)} key={picked ? 'p' + pick : 's' + phase}>
         {picked ? (
-          <ol className="st-howlist">{picked.how.map((h, i) => <li key={i} className={h.tone ? 't-' + h.tone : ''}>{h.t}</li>)}</ol>
+          <ol className="st-howlist">{picked.how.map((h, i) => <li key={i} className={h.tone ? 't-' + h.tone : ''}>{nb(h.t)}</li>)}</ol>
         ) : phase === 0 ? <p className="st-p"><Rich s={tx(T.pass2.intro)} /></p>
           : phase <= 6 ? (
             <p className={'st-how ' + (ldx.how[howIdx].tone ? 't-' + ldx.how[howIdx].tone : '')}>
-              <small>{tx(T.pass2.step)} {howIdx + 1} {tx(UI.of)} {ldx.how.length}</small>{ldx.how[howIdx].t}
+              <small>{tx(T.pass2.step)} {howIdx + 1} {tx(UI.of)} {ldx.how.length}</small>{nb(ldx.how[howIdx].t)}
             </p>
           ) : <p className="st-p">{tx(phase === 7 ? T.pass2.done : T.pass2.pick)}</p>}
       </div>
@@ -387,8 +392,8 @@ export default function StoryPage({ lang, setLang, onOpenLab }: Props) {
       </div>
       <div className="st-step st-tr sb" style={when(0.04)} key={ab}>
         <p className="st-p"><Rich s={tx(T.addr.beats[ab])} /></p>
-        {dispAt > 0 && ab < 2 && <p className="st-how plain">{ahow[dispAt - 1].t}</p>}
-        {dispAt >= 0 && <p className="st-how t-disp">{ahow[dispAt].t}</p>}
+        {dispAt > 0 && ab < 2 && <p className="st-how plain">{nb(ahow[dispAt - 1].t)}</p>}
+        {dispAt >= 0 && <p className="st-how t-disp">{nb(ahow[dispAt].t)}</p>}
       </div>
       {bitLabels(afields, acode)}
       {ab < 2 && <div ref={pin('r:pc')} className="st-pin st-tag am sb" style={when(0.05, 0.66, 0.03)}><span dir="ltr">PC <b>{hex(ab === 0 ? tix.locAfter : jlt.locAfter)}</b></span></div>}
