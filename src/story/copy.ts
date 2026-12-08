@@ -28,7 +28,7 @@ export const T = {
     h: ['First, the machine.', 'أولًا: الآلة.'] as Two,
     m: ['SIC/XE', 'SIC/XE'] as Two,
     p: ['A small computer made for teaching, from Leland Beck\'s book System Software. Take the lid off and there are five things inside.',
-      'حاسوب صغير صُمّم للتعليم، من كتاب `System Software` لمؤلفه Leland Beck. ارفع الغطاء فتجد في داخله خمسة أشياء.'] as Two,
+      'الإصدار الموسَّع من الحاسبات التعليمية المبسطة `SIC`. فيه كل تعليمات الإصدار القياسي، ويزيد عليها مسجلات جديدة، وذاكرة 1 ميغابايت، وأربع هيئات للتعليمة. وفي داخله خمسة أجزاء:'] as Two,
     parts: {
       regs: [['Registers', 'A, X, L, B, S, T, PC and SW, 24 bits each'], ['السجلات', '`A` و`X` و`L` و`B` و`S` و`T` و`PC` و`SW`، كل واحد 24 بتًا']],
       cu: [['Control unit', 'Reads one instruction, then carries it out'], ['وحدة التحكم', 'تقرأ تعليمة واحدة ثم تنفّذها']],
