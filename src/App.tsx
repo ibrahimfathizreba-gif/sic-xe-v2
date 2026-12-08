@@ -480,7 +480,11 @@ export default function App() {
                     <div className="dec">
                       {fmt34 ? (
                         <div className="flags" dir="ltr">
-                          {FLAGS.filter(([f]) => shown.addressingMode !== 'standard_sic' || f === 'n' || f === 'i' || f === 'x').map(([f, en, ar]) => <div key={f} className={'fl' + (shown[f] ? ' on' : '')}>{f}={shown[f] ?? 0}<small>{T(en, ar)}</small></div>)}
+                          {FLAGS.filter(([f]) => shown.addressingMode !== 'standard_sic' || f === 'n' || f === 'i' || f === 'x').map(([f, en, ar]) => {
+                            // n and i are read together: 1 1 is simple (direct) addressing, not 'indirect' plus 'immediate'
+                            const simple = (f === 'n' || f === 'i') && shown.n === 1 && shown.i === 1;
+                            return <div key={f} className={'fl' + (shown[f] ? ' on' : '')}>{f}={shown[f] ?? 0}<small>{simple ? T('Simple', 'مباشر') : T(en, ar)}</small></div>;
+                          })}
                         </div>
                       ) : <p className="hint" dir="ltr">{shown.format === 2 ? `r1 = ${shown.r1 ?? ''}, r2 = ${shown.r2 ?? ''}` : 'Format 1'}</p>}
                       <p className="formula" dir="ltr">
