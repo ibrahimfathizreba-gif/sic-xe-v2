@@ -58,7 +58,8 @@ export const RUN_DONE = 0.86; // from here on a step shows its result
 export function stops(nLines: number, nFrames: number): number[] {
   const at = (ch: number, t: number) => START[ch] + t * LEN[ch];
   const out: number[] = [0];
-  out.push(at(CH.MACHINE, 0.55), at(CH.MACHINE, 0.99));
+  // 0.16: the lid is up and the intro sentence is fully shown (it fades in at 0.05 and out at 0.27)
+  out.push(at(CH.MACHINE, 0.16), at(CH.MACHINE, 0.55), at(CH.MACHINE, 0.99));
   out.push(at(CH.BYTES, 0.72));
   for (let k = 0; k < nLines; k++) out.push(at(CH.PASS1, p1Start(k, nLines) + p1Slot(nLines) * 0.97));
   for (const t of [0.095, 0.17, 0.3, 0.375, 0.49, 0.57, 0.73, 0.86, 0.925, 0.985]) out.push(at(CH.PASS2, t));
