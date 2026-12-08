@@ -186,17 +186,17 @@ export function check(pr: Problem, a: Answer, mode: 'encode' | 'decode', lang: L
   if (a.format === pr.format) ok.format = true;
   else miss('format', 'format', pr.format === 4
     ? T(mode === 'encode' ? 'The + in front means format 4 (4 bytes).' : 'e = 1 in the second byte means format 4 (4 bytes).', mode === 'encode' ? `علامة ${c('+')} في البداية تعني format 4 (${c(4)} بايت).` : `${c('e = 1')} في البايت الثاني تعني format 4 (${c(4)} بايت).`)
-    : pr.format === 2 ? T('Register-to-register instructions are format 2 (2 bytes).', `تعليمات السجلات من format 2 (بايتان).`)
+    : pr.format === 2 ? T('Register-to-register instructions are format 2 (2 bytes).', `تعليمات المسجلات من format 2 (بايتان).`)
     : T(mode === 'encode' ? 'No + in front, so format 3 (3 bytes).' : 'e = 0 in the second byte, so format 3 (3 bytes).', mode === 'encode' ? `لا توجد ${c('+')}، إذن format 3 (${c(3)} بايت).` : `${c('e = 0')} في البايت الثاني، إذن format 3 (${c(3)} بايت).`));
 
   if (pr.format === 2) {
     const regNo = (s?: string) => { const t = (s ?? '').trim().toUpperCase(); return REGISTER_NAMES[t as RegisterId] ?? (t === '' ? NaN : Number(t)); };
     const one = name === 'CLEAR' || name === 'TIXR';
     if (regNo(a.r1) === pr.r1) ok.r1 = true;
-    else miss('r1', 'reg', T('Register numbers: A=0, X=1, L=2, B=3, S=4, T=5, F=6.', `أرقام السجلات: ${c('A=0, X=1, L=2, B=3, S=4, T=5, F=6')}.`));
+    else miss('r1', 'reg', T('Register numbers: A=0, X=1, L=2, B=3, S=4, T=5, F=6.', `أرقام المسجلات: ${c('A=0, X=1, L=2, B=3, S=4, T=5, F=6')}.`));
     if (regNo(a.r2) === pr.r2) ok.r2 = true;
     else miss('r2', one ? 'reg-unused' : 'reg', one ? T(`${name} uses one register, so r2 = 0.`, `${c(name)} تستخدم سجلاً واحداً، إذن ${c('r2 = 0')}.`)
-      : T('Register numbers: A=0, X=1, L=2, B=3, S=4, T=5, F=6.', `أرقام السجلات: ${c('A=0, X=1, L=2, B=3, S=4, T=5, F=6')}.`));
+      : T('Register numbers: A=0, X=1, L=2, B=3, S=4, T=5, F=6.', `أرقام المسجلات: ${c('A=0, X=1, L=2, B=3, S=4, T=5, F=6')}.`));
   } else {
     const nb = pr.nixbpe!;
     if (a.n === nb.n && a.i === nb.i) ok.ni = true;
@@ -266,7 +266,7 @@ export const MISTAKE_NAMES: Record<string, [string, string]> = {
   x: ['x bit (,X)', 'البت x (,X)'],
   e: ['e bit', 'البت e'],
   format: ['Format / length', 'الـ format والطول'],
-  reg: ['Register numbers', 'أرقام السجلات'],
+  reg: ['Register numbers', 'أرقام المسجلات'],
   'reg-unused': ['Unused r2 is 0', 'r2 غير المستخدم = 0'],
   opcode: ['Reading the opcode from the first byte', 'قراءة الـ opcode من البايت الأول'],
   direct: ['b p for a number or format 4', 'b p مع رقم أو format 4'],

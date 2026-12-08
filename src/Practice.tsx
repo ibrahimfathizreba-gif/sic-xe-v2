@@ -89,7 +89,7 @@ export function Practice({ lang }: { lang: Lang }) {
           <p className="big" dir="ltr">{kind === 'encode' ? pr.instr : pr.hex}</p>
           <ul className="givens">
             <li>{T('The instruction is at address', 'التعليمة في العنوان')} <b dir="ltr">{hex(pr.loc)}</b></li>
-            {kind === 'encode' && pr.givens.map((g) => <li key={g.name}>{g.name === 'B' ? T('Register B holds', 'السجل B فيه') : <><b dir="ltr">{g.name}</b> {T('is at address', 'عنوانه')}</>} <b dir="ltr">{hex(g.value)}</b>{g.name === 'B' && <span className="hint"> {T('(set by BASE)', '(من توجيه BASE)')}</span>}</li>)}
+            {kind === 'encode' && pr.givens.map((g) => <li key={g.name}>{g.name === 'B' ? T('Register B holds', 'المسجل B فيه') : <><b dir="ltr">{g.name}</b> {T('is at address', 'عنوانه')}</>} <b dir="ltr">{hex(g.value)}</b>{g.name === 'B' && <span className="hint"> {T('(set by BASE)', '(من توجيه BASE)')}</span>}</li>)}
           </ul>
 
           <ol className="form">
@@ -109,7 +109,7 @@ export function Practice({ lang }: { lang: Lang }) {
 
             {f === 2 && (
               <li className="t-reg">
-                <span className="q">{T('Register numbers', 'أرقام السجلات')}</span>
+                <span className="q">{T('Register numbers', 'أرقام المسجلات')}</span>
                 <label>r1 <input dir="ltr" className="short" value={a.r1 ?? ''} onChange={(e) => set({ r1: e.target.value })} placeholder="0" /></label>
                 <label>r2 <input dir="ltr" className="short" value={a.r2 ?? ''} onChange={(e) => set({ r2: e.target.value })} placeholder="0" /></label>
                 <Verdict r={res} k="r1" lang={lang} /><Verdict r={res} k="r2" lang={lang} />

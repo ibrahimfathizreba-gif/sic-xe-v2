@@ -125,6 +125,8 @@ html[lang="ar"] .st-tag>span{font-family:var(--sans)}
 .st-sym .row:not(.head) span:last-child{color:var(--sig)}
 .st-sym .row.todo{font-family:var(--sans)}
 .st-cap{margin:0;width:min(86vw,64ch);text-align:center;font:500 clamp(17px,1.42vw,23px)/1.5 var(--sans);color:var(--soft);text-wrap:balance}
+/* the caption under Pass 1's ruler can sit over the 3D: give it the same soft plate as the copy */
+.st-cap.st-bc{width:min(92vw,90ch);padding:8px 16px;border-radius:14px;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 
 /* ---------- Pass 2: the worksheet step now being decided ---------- */
 .st-step{max-width:min(42vw,600px);animation:st-in .32s ease both}

@@ -30,7 +30,7 @@ export const T = {
     p: ['A small computer made for teaching, from Leland Beck\'s book System Software. Take the lid off and there are five things inside.',
       'الإصدار الموسَّع من الحاسبات التعليمية المبسطة `SIC`. فيه كل تعليمات الإصدار القياسي، ويزيد عليها مسجلات جديدة، وذاكرة 1 ميغابايت، وأربع هيئات للتعليمة. وفي داخله خمسة أجزاء:'] as Two,
     parts: {
-      regs: [['Registers', 'A, X, L, B, S, T, PC and SW, 24 bits each'], ['السجلات', '`A` و`X` و`L` و`B` و`S` و`T` و`PC` و`SW`، كل واحد 24 بتًا']],
+      regs: [['Registers', 'A, X, L, B, S, T, PC and SW, 24 bits each'], ['المسجلات', '`A` و`X` و`L` و`B` و`S` و`T` و`PC` و`SW`، كل واحد 24 بتًا']],
       cu: [['Control unit', 'Reads one instruction, then carries it out'], ['وحدة التحكم', 'تقرأ تعليمة واحدة ثم تنفّذها']],
       alu: [['ALU', 'Adds, subtracts and compares'], ['وحدة الحساب والمنطق', 'تجمع وتطرح وتقارن']],
       mem: [['Memory', '1 MB of bytes, each with an address'], ['الذاكرة', '1 ميغابايت من البايتات، ولكل بايت عنوان']],
@@ -66,7 +66,7 @@ export const T = {
     beats: [
       ['So the assembler stores a distance instead: from PC, the address of the next instruction, to the target.', 'لذلك يخزّن المجمّع مسافة بدل العنوان: من `PC`، وهو عنوان التعليمة التالية، إلى الهدف.'],
       ['A jump backwards gives a negative distance.', 'القفز إلى الخلف يعطي مسافة سالبة.'],
-      ['Too far from PC? Measure from register B. If that fails too, a `+` makes the instruction four bytes, with room for the whole address.', 'الهدف أبعد من مدى `PC`؟ نقيس من السجل `B`. وإن لم يكفِ ذلك أيضًا، فعلامة `+` تجعل التعليمة أربعة بايتات تتسع للعنوان كله.'],
+      ['Too far from PC? Measure from register B. If that fails too, a `+` makes the instruction four bytes, with room for the whole address.', 'الهدف أبعد من مدى `PC`؟ نقيس من المسجل `B`. وإن لم يكفِ ذلك أيضًا، فعلامة `+` تجعل التعليمة أربعة بايتات تتسع للعنوان كله.'],
     ] as Two[],
     pcReach: ['reach from PC', 'مدى `PC`'] as Two,
     bReach: ['reach from B', 'مدى `B`'] as Two,

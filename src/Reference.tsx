@@ -6,11 +6,11 @@ import { L, Lang } from './i18n.ts';
 
 const REGS: [string, number, string, string][] = [
   ['A', 0, 'Accumulator: arithmetic and logic', 'المركم: العمليات الحسابية والمنطقية'],
-  ['X', 1, 'Index register', 'سجل الفهرسة'],
-  ['L', 2, 'Linkage: return address of JSUB', 'سجل الربط: عنوان الرجوع من JSUB'],
-  ['B', 3, 'Base register for base-relative addressing', 'سجل القاعدة للعنونة النسبية للقاعدة'],
-  ['S', 4, 'General working register', 'سجل عام'],
-  ['T', 5, 'General working register', 'سجل عام'],
+  ['X', 1, 'Index register', 'مسجل الدليل (الفهرسة)'],
+  ['L', 2, 'Linkage: return address of JSUB', 'مسجل الربط: عنوان الرجوع من JSUB'],
+  ['B', 3, 'Base register for base-relative addressing', 'مسجل القاعدة للعنونة النسبية للقاعدة'],
+  ['S', 4, 'General working register', 'مسجل عام'],
+  ['T', 5, 'General working register', 'مسجل عام'],
   ['F', 6, 'Floating-point accumulator (48 bits)', 'مركم الفاصلة العائمة (48 بت)'],
   ['PC', 8, 'Address of the NEXT instruction', 'عنوان التعليمة التالية'],
   ['SW', 9, 'Status word; condition code (CC) in it', 'كلمة الحالة، وفيها رمز الحالة CC'],
@@ -49,7 +49,7 @@ export function Reference({ onClose, lang }: { onClose: () => void; lang: Lang }
           <h3>{T('Encode an instruction by hand', 'ترميز تعليمة يدوياً')}</h3>
           {lang === 'ar' ? (
             <ol className="steps">
-              <li><b>الـ format والطول.</b> format 2 لتعليمات السجلات، وعلامة <code>+</code> تعني format 4 (4 بايت)، وغير ذلك format 3 (3 بايت).</li>
+              <li><b>الـ format والطول.</b> format 2 لتعليمات المسجلات، وعلامة <code>+</code> تعني format 4 (4 بايت)، وغير ذلك format 3 (3 بايت).</li>
               <li><b>الـ opcode مع n و i.</b> خذ الـ opcode من الجدول؛ آخر بتين فيه يُستبدلان بـ <code>n i</code>: <code>#</code> ← <code>01</code>، و<code>@</code> ← <code>10</code>، وبدونهما ← <code>11</code>.</li>
               <li><b><code>PC</code> = عنوان هذه التعليمة + طولها.</b> الـ <code>PC</code> يشير دائماً إلى التعليمة <i>التالية</i>.</li>
               <li><b>الإزاحة.</b> جرّب النسبية للعداد: <code>disp = TA − PC</code>، ويجب أن تكون بين <code>−2048..2047</code> (السالب بالمتمم الثنائي في 12 بت). وإلا فالنسبية للقاعدة: <code>disp = TA − B</code>، بين <code>0..4095</code>. وإن لم تصلح أي منهما فاستخدم format 4.</li>
@@ -108,9 +108,9 @@ export function Reference({ onClose, lang }: { onClose: () => void; lang: Lang }
 
         <section className="two">
           <div>
-            <h3>{T('Registers', 'السجلات')}</h3>
+            <h3>{T('Registers', 'المسجلات')}</h3>
             <table className="sym">
-              <thead><tr><th>{T('Reg', 'السجل')}</th><th>{T('No.', 'رقمه')}</th><th>{T('Use', 'الاستخدام')}</th></tr></thead>
+              <thead><tr><th>{T('Reg', 'المسجل')}</th><th>{T('No.', 'رقمه')}</th><th>{T('Use', 'الاستخدام')}</th></tr></thead>
               <tbody>{REGS.map(([r, n, en, ar]) => <tr key={r}><td>{r}</td><td>{n}</td><td>{T(en, ar)}</td></tr>)}</tbody>
             </table>
           </div>

@@ -56,7 +56,7 @@ const UI = {
   objCode: ['Object code', 'كود الآلة'],
   fixFirst: ['Fix these first', 'صحّح هذه أولاً'],
   line: ['Line', 'سطر'],
-  registers: ['Registers', 'السجلات'],
+  registers: ['Registers', 'المسجلات'],
   lastCompare: ['Last comparison', 'نتيجة آخر مقارنة'],
   decoder: ['Instruction decoder', 'فك التعليمة'],
   inspecting: ['Inspecting instruction', 'فحص تعليمة'],

@@ -126,14 +126,24 @@ export default function StoryPage({ lang, setLang, onOpenLab }: Props) {
           }
         }
         // LOCCTR: still at the start until Pass 1 measures the program, then it stays at the program's length
-        let loc = lines[0].loc;
+        let loc = lines[0].loc, from = -1, size = 0;
         if (c > CH.PASS1) loc = sceneStory.start + sceneStory.length;
-        else if (c === CH.PASS1) { const i = p1Line(t, n); if (i >= 0) loc = mix(lines[i].loc, lines[i].locAfter, io(seg((t - p1Start(i, n)) / p1Slot(n), 0.45, 0.95))); }
+        else if (c === CH.PASS1) {
+          const i = p1Line(t, n);
+          if (i >= 0) {
+            const f = io(seg((t - p1Start(i, n)) / p1Slot(n), 0.45, 0.95));
+            loc = mix(lines[i].loc, lines[i].locAfter, f);
+            if (f > 0) { from = lines[i].loc; size = lines[i].locAfter - lines[i].loc; }
+          }
+        }
         const s = hex(Math.round(loc));
-        if (s !== lastLoc) {
-          lastLoc = s;
+        // On the ruler the cursor has moved past the line, so its tag says where that value came from:
+        // the line's own address (the LOC column) plus its size.
+        const tag = size > 0 ? `${hex(from)} + ${size} = ${s}` : s;
+        if (s + tag !== lastLoc) {
+          lastLoc = s + tag;
           if (locEl.current) locEl.current.textContent = s;
-          if (locTag.current) locTag.current.textContent = s;
+          if (locTag.current) locTag.current.textContent = tag;
           if (fill.current) fill.current.style.transform = `scaleX(${((loc - sceneStory.start) / sceneStory.length).toFixed(3)})`;
         }
       }
@@ -177,7 +187,7 @@ export default function StoryPage({ lang, setLang, onOpenLab }: Props) {
       const tg = e.target;
       if (tg instanceof HTMLInputElement || tg instanceof HTMLTextAreaElement || tg instanceof HTMLSelectElement) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
-      const onButton = tg instanceof HTMLButtonElement;
+      const onButton = tg instanceof HTMLButtonElement && !tg.closest('.st-index'); // the chapter index must not swallow Space
       if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === 'ArrowRight' || (e.key === ' ' && !e.shiftKey && !onButton)) { e.preventDefault(); go(1); }
       else if (e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'ArrowLeft' || (e.key === ' ' && e.shiftKey && !onButton)) { e.preventDefault(); go(-1); }
       else if (e.key === 'Home') { e.preventDefault(); jump(0); }

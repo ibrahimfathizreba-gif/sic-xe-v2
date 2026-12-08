@@ -67,7 +67,7 @@ function explainAr(d: D): string {
     : `القيمة المخزنة في العنوان ${at}`;
   const r1 = ltr(d.r1 ?? '?');
   const r2 = ltr(d.r2 ?? '?');
-  const R = (r: string) => `السجل ${ltr(r)}`;
+  const R = (r: string) => `المسجل ${ltr(r)}`;
 
   const ld = m.match(/^LD([AXLBST])$/);
   if (ld) return `انسخ ${src} إلى ${R(ld[1])}.`;

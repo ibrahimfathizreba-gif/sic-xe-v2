@@ -62,6 +62,8 @@ export function stops(nLines: number, nFrames: number): number[] {
   // (no stop at the end of the chapter: the machine closing again has no words on it, so "next" glides through it)
   out.push(at(CH.MACHINE, 0.16), at(CH.MACHINE, 0.55));
   out.push(at(CH.BYTES, 0.72));
+  // 0.085: Pass 1's intro sentence ("reads the program twice") is fully shown, before the source list replaces it
+  out.push(at(CH.PASS1, 0.085));
   for (let k = 0; k < nLines; k++) out.push(at(CH.PASS1, p1Start(k, nLines) + p1Slot(nLines) * 0.97));
   for (const t of [0.095, 0.17, 0.3, 0.375, 0.49, 0.57, 0.73, 0.86, 0.925, 0.985]) out.push(at(CH.PASS2, t));
   for (const t of [0.3, 0.62, 0.97]) out.push(at(CH.ADDR, t));

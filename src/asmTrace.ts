@@ -93,7 +93,7 @@ export function buildTrace(src: string, lang: Lang = 'en'): AsmTrace {
     } else {
       const op = OPCODES[base];
       step.rule = m.startsWith('+') ? T('+4: the + prefix means format 4', `${c('+4')}: علامة ${c('+')} تعني format 4`)
-        : op?.format === 2 ? T('+2: register instruction, format 2', `${c('+2')}: تعليمة سجلات، format 2`)
+        : op?.format === 2 ? T('+2: register instruction, format 2', `${c('+2')}: تعليمة مسجلات، format 2`)
         : op?.format === 1 ? T('+1: format 1', `${c('+1')}: format 1`)
         : T('+3: format 3', `${c('+3')}: format 3`);
     }
@@ -193,10 +193,10 @@ export function encodeLine(l: ListingLine, sym: Map<string, number>, baseAddr: n
       const r1 = reg(parts[0]);
       let r2 = 0, r2why = T('r2 is not used, so 0', `${c('r2')} غير مستخدم، فهو ${c(0)}`);
       if (name === 'SHIFTL' || name === 'SHIFTR') { r2 = parseInt(parts[1], 10) - 1; r2why = T(`shift by ${parts[1]} is stored as ${parts[1]} − 1 = ${r2}`, `الإزاحة بمقدار ${c(parts[1])} تُخزّن كـ ${c(`${parts[1]} − 1 = ${r2}`)}`); }
-      else if (name !== 'CLEAR' && name !== 'TIXR') { r2 = reg(parts[1]); r2why = T(`r2 = ${parts[1]} = register ${r2}`, `${c(`r2 = ${parts[1]}`)} = السجل رقم ${c(r2)}`); }
+      else if (name !== 'CLEAR' && name !== 'TIXR') { r2 = reg(parts[1]); r2why = T(`r2 = ${parts[1]} = register ${r2}`, `${c(`r2 = ${parts[1]}`)} = المسجل رقم ${c(r2)}`); }
       say(T(`${name} is format 2 (2 bytes): opcode, then two 4-bit register numbers.`, `${c(name)} من format 2 (بايتان): الـ opcode ثم رقما سجلين، كل واحد ${c(4)} بت.`));
       say(T(`Opcode of ${name} = ${hex(op.opcode, 2)} = ${bin(op.opcode, 8)}.`, `الـ opcode لـ ${c(name)} = ${c(`${hex(op.opcode, 2)} = ${bin(op.opcode, 8)}`)}.`), 'op');
-      say(T(`r1 = ${parts[0]} = register ${r1}; ${r2why}.`, `${c(`r1 = ${parts[0]}`)} = السجل رقم ${c(r1)}؛ ${r2why}.`), 'reg');
+      say(T(`r1 = ${parts[0]} = register ${r1}; ${r2why}.`, `${c(`r1 = ${parts[0]}`)} = المسجل رقم ${c(r1)}؛ ${r2why}.`), 'reg');
       fields = [{ name: 'opcode', bits: bin(op.opcode, 8), tone: 'op' }, { name: 'r1', bits: bin(r1, 4), tone: 'reg' }, { name: 'r2', bits: bin(r2, 4), tone: 'reg' }];
     } else {
       const f4 = m.startsWith('+');
