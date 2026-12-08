@@ -43,8 +43,8 @@ export function Practice({ lang }: { lang: Lang }) {
   const pr = useMemo(() => {
     const list = TOPICS.map(([t]) => t).filter((t) => topics.has(t));
     const t = list[seed % list.length] ?? 'pc';
-    return makeProblem(t, seed);
-  }, [seed, topics]);
+    return makeProblem(t, seed, lang);
+  }, [seed, topics, lang]);
 
   const next = () => { setSeed(newSeed()); setA({}); setRes(null); setSol(false); setCounted(false); };
   const toggle = (t: Topic) => setTopics((s) => {
@@ -73,7 +73,7 @@ export function Practice({ lang }: { lang: Lang }) {
       <section className="card">
         <div className="pr-head">
           <div className="seg" role="tablist" aria-label={T('Exercise type', 'نوع التمرين')}>
-            <button role="tab" aria-selected={kind === 'encode'} className={kind === 'encode' ? 'on' : ''} onClick={() => { setKind('encode'); next(); }}>{T('Encode: assembly → hex', 'ترميز: أسمبلي ← hex')}</button>
+            <button role="tab" aria-selected={kind === 'encode'} className={kind === 'encode' ? 'on' : ''} onClick={() => { setKind('encode'); next(); }}>{T('Encode: assembly → hex', 'تشفير: أسمبلي ← hex')}</button>
             <button role="tab" aria-selected={kind === 'decode'} className={kind === 'decode' ? 'on' : ''} onClick={() => { setKind('decode'); next(); }}>{T('Decode: hex → assembly', 'فك: hex ← أسمبلي')}</button>
           </div>
           <span className="score" aria-live="polite">{T('Correct', 'صحيح')} <b dir="ltr">{score.right} / {score.total}</b></span>
@@ -85,7 +85,7 @@ export function Practice({ lang }: { lang: Lang }) {
 
       <div className="pr-grid">
         <section className="card question">
-          <p className="label">{kind === 'encode' ? T('Encode this instruction', 'رمّز هذه التعليمة') : T('Decode this machine code', 'فك كود الآلة هذا')}</p>
+          <p className="label">{kind === 'encode' ? T('Encode this instruction', 'شفّر هذه التعليمة') : T('Decode this machine code', 'فك شفرة كود الآلة هذا')}</p>
           <p className="big" dir="ltr">{kind === 'encode' ? pr.instr : pr.hex}</p>
           <ul className="givens">
             <li>{T('The instruction is at address', 'التعليمة في العنوان')} <b dir="ltr">{hex(pr.loc)}</b></li>

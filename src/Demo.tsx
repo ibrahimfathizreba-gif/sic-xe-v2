@@ -88,7 +88,7 @@ export const DEMO: DemoStep[] = [
     title: ['Decode machine code', 'فك كود الآلة'],
     say: [
       'The other direction: the decode exercises from the handout, loaded as raw hex. 4B101036 is +JSUB 01036, 290000 is COMP #0, A004 is COMPR A,S. Click any line to see its bits.',
-      `الاتجاه المعاكس: أسئلة فك الترميز من المذكّرة، محمّلة كـ hex مباشر. ${c('4B101036')} هي ${c('+JSUB 01036')}، و${c('290000')} هي ${c('COMP #0')}، و${c('A004')} هي ${c('COMPR A,S')}. اضغط أي سطر لترى بتاته.`,
+      `الاتجاه المعاكس: أسئلة فك الشفرة من المذكّرة، محمّلة كـ hex مباشر. ${c('4B101036')} هي ${c('+JSUB 01036')}، و${c('290000')} هي ${c('COMP #0')}، و${c('A004')} هي ${c('COMPR A,S')}. اضغط أي سطر لترى بتاته.`,
     ],
     act: { load: 'hex', steps: 0, sel: 0x0000 },
   },
@@ -104,7 +104,7 @@ export const DEMO: DemoStep[] = [
     title: ['Reference sheet', 'ورقة المرجع'],
     say: [
       'Formats, n i x b p e, the addressing rules, the hand-encoding method and the opcode table are always one key away: press ?.',
-      `الـ formats، والبتات ${c('n i x b p e')}، وقواعد العنونة، وطريقة الترميز اليدوي، وجدول الـ opcodes، كلها بضغطة زر: اضغط ${c('?')}.`,
+      `الـ formats، والبتات ${c('n i x b p e')}، وقواعد العنونة، وطريقة التشفير اليدوي، وجدول الـ opcodes، كلها بضغطة زر: اضغط ${c('?')}.`,
     ],
     act: { load: 'sum1to5', steps: 0, reference: true },
   },

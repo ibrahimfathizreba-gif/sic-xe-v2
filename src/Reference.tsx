@@ -46,7 +46,7 @@ export function Reference({ onClose, lang }: { onClose: () => void; lang: Lang }
         </header>
 
         <section>
-          <h3>{T('Encode an instruction by hand', 'ترميز تعليمة يدوياً')}</h3>
+          <h3>{T('Encode an instruction by hand', 'تشفير تعليمة يدوياً')}</h3>
           {lang === 'ar' ? (
             <ol className="steps">
               <li><b>الـ format والطول.</b> format 2 لتعليمات المسجلات، وعلامة <code>+</code> تعني format 4 (4 بايت)، وغير ذلك format 3 (3 بايت).</li>

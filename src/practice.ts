@@ -72,7 +72,7 @@ const pad = (s: string) => s.padEnd(8, ' ');
 const symLine = (name: string) => `${pad(name)}RESW    1`;
 const overlaps = (a: number, al: number, b: number, bl: number) => a < b + bl && b < a + al;
 
-export function makeProblem(topic: Topic, seed: number): Problem {
+export function makeProblem(topic: Topic, seed: number, lang: Lang = 'en'): Problem {
   const r = rng(seed);
   for (let attempt = 0; attempt < 50; attempt++) {
     const loc = int(r, 0, 0x0c00);
@@ -121,7 +121,7 @@ export function makeProblem(topic: Topic, seed: number): Problem {
     if (base !== undefined && baseSym) { items.push({ addr: base, text: symLine(baseSym), size: 3 }); givens.push({ name: 'B', value: base }); }
 
     const source = program(items, baseSym);
-    const tr = buildTrace(source);
+    const tr = buildTrace(source, lang); // the step-by-step solution is shown in the page's language
     if (!tr.result.success) continue;
     const idx = tr.result.listing.findIndex((l) => l.loc === loc && !!l.objectCode && l.mnemonic && !/^(RESW|RESB|WORD|BYTE)$/i.test(l.mnemonic));
     const step = tr.steps.find((s) => s.phase === 'p2' && s.line === idx && s.enc);
