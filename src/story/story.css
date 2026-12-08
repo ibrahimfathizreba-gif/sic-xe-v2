@@ -41,6 +41,8 @@ html[lang="ar"] .st-ch:first-of-type .st-copy{max-width:min(38vw,560px)}
 .st-bc{position:absolute;bottom:var(--foot);left:50%;translate:-50% 0}
 .st-copy{max-width:min(46vw,640px)}
 .st-copy.slim{max-width:min(29vw,430px)}
+/* copy that the 3D scene can pass behind: a soft plate in the page colour keeps it readable */
+.st-copy.plate{padding:14px 18px;margin:-14px -18px;border-radius:16px;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 
 /* ---------- type ---------- */
 .st-h{margin:0;font:400 clamp(36px,4.5vw,76px)/1 var(--serif);letter-spacing:-.018em;color:var(--ink);text-wrap:balance}

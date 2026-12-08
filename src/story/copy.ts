@@ -41,7 +41,7 @@ export const T = {
     h: ['It only reads bytes.', 'هي لا تقرأ إلا البايتات.'] as Two,
     m: ['05 00 01', '05 00 01'] as Two,
     p: ['At address `0000` the machine finds three bytes. To the machine they say: put the number 1 in register X. To us they say nothing. So we write `LDX #1` and let a program translate it. That program is the assembler.',
-      'عند العنوان `0000` تجد الآلة ثلاثة بايتات. معناها عند الآلة: ضع الرقم 1 في السجل `X`. أما نحن فلا نفهم منها شيئًا. لذلك نكتب `LDX #1` ونترك برنامجًا يترجمها. هذا البرنامج هو المجمّع.'] as Two,
+      'عند العنوان `0000` تجد الآلة ثلاثة بايتات. معناها عند الآلة: ضع الرقم 1 في المسجل `X`. أما نحن فلا نفهم منها شيئًا. لذلك نكتب `LDX #1` ونترك برنامجًا يترجمها. هذا البرنامج هو المجمّع.'] as Two,
     pin: ['addresses 0000 to 0002', 'العناوين من `0000` إلى `0002`'] as Two,
   },
   pass1: {

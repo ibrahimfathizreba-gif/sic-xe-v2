@@ -33,7 +33,8 @@ function Head({ h, m, a = 0.02, z = 0.97, as: As = 'h2' }: { h: string; m?: stri
   return (
     <As className="st-h sb" style={when(a, z)}>
       <span className="hs">{h}</span>
-      {m && <span className="hm"><Rich s={m} /></span>}
+      {/* a line with no Arabic in it (bytes, register names) keeps its left-to-right order inside an Arabic page */}
+      {m && <span className="hm">{/[\u0600-\u06FF]/.test(m) ? <Rich s={m} /> : <bdi dir="ltr"><Rich s={m} /></bdi>}</span>}
     </As>
   );
 }
@@ -291,7 +292,7 @@ export default function StoryPage({ lang, setLang, onOpenLab }: Props) {
   // 2 · bytes
   const chBytes = useMemo(() => (
     <section className="st-ch" {...layer(CH.BYTES)}>
-      <div className="st-copy st-tl slim">
+      <div className="st-copy st-tl slim plate">
         <Head h={tx(T.bytes.h)} m={tx(T.bytes.m)} a={0.1} />
         <p className="st-p sb" style={when(0.2, 0.97)}><Rich s={tx(T.bytes.p)} /></p>
       </div>
