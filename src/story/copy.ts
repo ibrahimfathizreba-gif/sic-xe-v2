@@ -76,12 +76,12 @@ export const T = {
     h: ['Four sizes of instruction.', 'أربعة أحجام للتعليمة.'] as Two,
     m: ['1, 2, 3 or 4 bytes', '1 أو 2 أو 3 أو 4 بايتات'] as Two,
     p: ['`ADDR X,A` works on two registers and needs no address, so it is two bytes long. That is why Pass 1 moved LOCCTR by 2 for it and by 3 for the others.',
-      '`ADDR X,A` تعمل على سجلّين ولا تحتاج عنوانًا، فطولها بايتان. ولهذا حرّك `Pass 1` الـ `LOCCTR` بمقدار 2 عندها، وبمقدار 3 عند غيرها.'] as Two,
+      '`ADDR X,A` تعمل على مسجلين ولا تحتاج عنوانًا، فطولها بايتان. ولهذا حرّك `Pass 1` الـ `LOCCTR` بمقدار 2 عندها، وبمقدار 3 عند غيرها.'] as Two,
     rows: [
       ['Format 1', 'the opcode alone'], ['Format 2', 'opcode and two registers'], ['Format 3', 'opcode, six flag bits and a 12-bit disp'], ['Format 4', 'the same, with a 20-bit address; written with +'],
     ] as Two[],
     rowsAr: [
-      ['Format 1', 'الـ opcode وحده'], ['Format 2', 'الـ opcode وسجلّان'], ['Format 3', 'الـ opcode وستة بتات تحكم و disp من 12 بتًا'], ['Format 4', 'مثله لكن بعنوان من 20 بتًا، ويُكتب بعلامة +'],
+      ['Format 1', 'الـ opcode وحده'], ['Format 2', 'الـ opcode ومسجلان'], ['Format 3', 'الـ opcode وستة بتات تحكم و disp من 12 بتًا'], ['Format 4', 'مثله لكن بعنوان من 20 بتًا، ويُكتب بعلامة +'],
     ] as Two[],
   },
   object: {

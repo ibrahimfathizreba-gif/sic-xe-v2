@@ -161,7 +161,7 @@ html[lang="ar"] .st-tag>span{font-family:var(--sans)}
 .st-fmt .nm{display:flex;gap:1.2ch;align-items:baseline;margin-bottom:6px;font:400 clamp(14px,1.1vw,17px) var(--sans);color:var(--soft)}
 .st-fmt .nm b{font:700 clamp(14px,1.1vw,17px) var(--mono);color:var(--ink)}
 .st-fmt .bx{display:flex;gap:3px;min-width:7ch}
-.st-fmt .bx span{flex-basis:0;display:flex;justify-content:space-between;gap:6px;padding:7px 8px;border:1px solid var(--hair);border-radius:4px;font:600 clamp(12px,.95vw,15px) var(--mono);color:var(--ink);white-space:nowrap;overflow:hidden}
+.st-fmt .bx span{flex-basis:0;min-width:max-content;display:flex;justify-content:space-between;gap:6px;padding:7px 8px;border:1px solid var(--hair);border-radius:4px;font:600 clamp(12px,.95vw,15px) var(--mono);color:var(--ink);white-space:nowrap;overflow:hidden}
 .st-fmt .bx small{color:var(--mute);font-size:11px}
 .st-fmt .f.cur .bx span{border-color:var(--code)}
 
