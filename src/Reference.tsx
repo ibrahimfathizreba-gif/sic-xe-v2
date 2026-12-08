@@ -6,9 +6,9 @@ import { L, Lang } from './i18n.ts';
 
 const REGS: [string, number, string, string][] = [
   ['A', 0, 'Accumulator: arithmetic and logic', 'المركم: العمليات الحسابية والمنطقية'],
-  ['X', 1, 'Index register', 'مسجل الدليل (الفهرسة)'],
+  ['X', 1, 'Index register', 'مسجل الدليل'],
   ['L', 2, 'Linkage: return address of JSUB', 'مسجل الربط: عنوان الرجوع من JSUB'],
-  ['B', 3, 'Base register for base-relative addressing', 'مسجل القاعدة للعنونة النسبية للقاعدة'],
+  ['B', 3, 'Base register for base-relative addressing', 'مسجل القاعدة للعنونة النسبية بالقاعدة'],
   ['S', 4, 'General working register', 'مسجل عام'],
   ['T', 5, 'General working register', 'مسجل عام'],
   ['F', 6, 'Floating-point accumulator (48 bits)', 'مركم الفاصلة العائمة (48 بت)'],
@@ -52,7 +52,7 @@ export function Reference({ onClose, lang }: { onClose: () => void; lang: Lang }
               <li><b>الـ format والطول.</b> format 2 لتعليمات المسجلات، وعلامة <code>+</code> تعني format 4 (4 بايت)، وغير ذلك format 3 (3 بايت).</li>
               <li><b>الـ opcode مع n و i.</b> خذ الـ opcode من الجدول؛ آخر بتين فيه يُستبدلان بـ <code>n i</code>: <code>#</code> ← <code>01</code>، و<code>@</code> ← <code>10</code>، وبدونهما ← <code>11</code>.</li>
               <li><b><code>PC</code> = عنوان هذه التعليمة + طولها.</b> الـ <code>PC</code> يشير دائماً إلى التعليمة <i>التالية</i>.</li>
-              <li><b>الإزاحة.</b> جرّب النسبية للعداد: <code>disp = TA − PC</code>، ويجب أن تكون بين <code>−2048..2047</code> (السالب بالمتمم الثنائي في 12 بت). وإلا فالنسبية للقاعدة: <code>disp = TA − B</code>، بين <code>0..4095</code>. وإن لم تصلح أي منهما فاستخدم format 4.</li>
+              <li><b>الإزاحة.</b> جرّب النسبية بعداد البرامج: <code>disp = TA − PC</code>، ويجب أن تكون بين <code>−2048..2047</code> (السالب بالمتمم الثنائي في 12 بت). وإلا فالنسبية بالقاعدة: <code>disp = TA − B</code>، بين <code>0..4095</code>. وإن لم تصلح أي منهما فاستخدم format 4.</li>
               <li><b>اكتبها.</b> <code>op(6) n i x b p e disp</code> بالثنائي، ثم قسّمها إلى مجموعات من أربع بتات بالـ hex. مثال: <code>LDB #LENGTH</code> عند <code>0003</code> و <code>LENGTH = 0033</code> ← <code>69202D</code>.</li>
             </ol>
           ) : (
@@ -85,7 +85,7 @@ export function Reference({ onClose, lang }: { onClose: () => void; lang: Lang }
               <thead><tr><th>n i</th><th>{T('Mode', 'النوع')}</th><th>{T('Operand used', 'القيمة المستخدمة')}</th></tr></thead>
               <tbody>
                 <tr><td>0 1</td><td>{T('Immediate', 'فورية')} <code>#</code></td><td>{T('TA itself (no memory read)', 'TA نفسه (بدون قراءة الذاكرة)')}</td></tr>
-                <tr><td>1 1</td><td>{T('Simple', 'بسيطة')}</td><td>{T('word at TA', 'الكلمة عند TA')}</td></tr>
+                <tr><td>1 1</td><td>{T('Simple', 'مباشرة')}</td><td>{T('word at TA', 'الكلمة عند TA')}</td></tr>
                 <tr><td>1 0</td><td>{T('Indirect', 'غير مباشرة')} <code>@</code></td><td>{T('word at (word at TA)', 'الكلمة عند (الكلمة عند TA)')}</td></tr>
                 <tr><td>0 0</td><td>{T('SIC compatible', 'متوافقة مع SIC')}</td><td>{T('15-bit address, word at it', 'عنوان 15 بت، والكلمة عنده')}</td></tr>
               </tbody>
@@ -99,7 +99,7 @@ export function Reference({ onClose, lang }: { onClose: () => void; lang: Lang }
                 <tr><td>p = 1</td><td dir="ltr">TA = PC + disp &nbsp;(−2048..2047)</td></tr>
                 <tr><td>b = 1</td><td dir="ltr">TA = B + disp &nbsp;(0..4095)</td></tr>
                 <tr><td>b = p = 0</td><td>{T('TA = disp (direct)', 'TA = disp (مباشر)')}</td></tr>
-                <tr><td>x = 1</td><td>{T('add X to TA (indexed, ', 'أضف X إلى TA (فهرسية، ')}<code>,X</code>)</td></tr>
+                <tr><td>x = 1</td><td>{T('add X to TA (indexed, ', 'أضف X إلى TA (دليلية، ')}<code>,X</code>)</td></tr>
                 <tr><td>e = 1</td><td>{T('format 4: TA = 20-bit address', 'format 4: TA عنوان من 20 بت')}</td></tr>
               </tbody>
             </table>

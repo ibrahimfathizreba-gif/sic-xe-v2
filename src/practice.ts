@@ -9,12 +9,12 @@ import { REGISTER_NAMES, RegisterId } from './sicxe/types.ts';
 
 export type Topic = 'pc' | 'neg' | 'base' | 'imm' | 'ind' | 'idx' | 'f4' | 'f2';
 export const TOPICS: [Topic, string, string][] = [
-  ['pc', 'PC-relative', 'نسبية للعداد'],
+  ['pc', 'PC-relative', 'نسبية بعداد البرامج'],
   ['neg', 'Negative disp', 'disp سالب'],
-  ['base', 'Base-relative', 'نسبية للقاعدة'],
+  ['base', 'Base-relative', 'نسبية بالقاعدة'],
   ['imm', 'Immediate #', 'فورية #'],
   ['ind', 'Indirect @', 'غير مباشرة @'],
-  ['idx', 'Indexed ,X', 'فهرسية ,X'],
+  ['idx', 'Indexed ,X', 'دليلية ,X'],
   ['f4', 'Format 4 (+)', 'Format 4 (+)'],
   ['f2', 'Format 2', 'Format 2'],
 ];
@@ -202,12 +202,12 @@ export function check(pr: Problem, a: Answer, mode: 'encode' | 'decode', lang: L
     if (a.n === nb.n && a.i === nb.i) ok.ni = true;
     else miss('ni', 'ni', operand.startsWith('#') ? T('# means immediate: n i = 0 1.', `${c('#')} تعني عنونة فورية: ${c('n i = 0 1')}.`)
       : operand.startsWith('@') ? T('@ means indirect: n i = 1 0.', `${c('@')} تعني عنونة غير مباشرة: ${c('n i = 1 0')}.`)
-      : T('No # or @ means simple addressing: n i = 1 1.', `بدون ${c('#')} أو ${c('@')} العنونة بسيطة: ${c('n i = 1 1')}.`));
+      : T('No # or @ means simple addressing: n i = 1 1.', `بدون ${c('#')} أو ${c('@')} العنونة مباشرة: ${c('n i = 1 1')}.`));
     if (a.x === nb.x) ok.x = true;
-    else miss('x', 'x', nb.x ? T(',X at the end means indexed: x = 1.', `${c(',X')} في النهاية تعني فهرسية: ${c('x = 1')}.`) : T('No ,X: x = 0.', `لا يوجد ${c(',X')}: ${c('x = 0')}.`));
+    else miss('x', 'x', nb.x ? T(',X at the end means indexed: x = 1.', `${c(',X')} في النهاية تعني دليلية: ${c('x = 1')}.`) : T('No ,X: x = 0.', `لا يوجد ${c(',X')}: ${c('x = 0')}.`));
     if (a.b === nb.b && a.p === nb.p) ok.bp = true;
-    else if (nb.b) miss('bp', 'base', T(`PC-relative would need disp = ${pr.ta! - (pr.loc + pr.len)}, outside −2048..2047, so the assembler uses B: b = 1, p = 0.`, `النسبية للعداد تحتاج ${c(`disp = ${pr.ta! - (pr.loc + pr.len)}`)} وهذا خارج ${c('−2048..2047')}، فيستخدم المجمّع ${c('B')}: ${c('b = 1, p = 0')}.`));
-    else if (nb.p) miss('bp', 'pc-first', T('Always try PC-relative first; this disp fits −2048..2047, so p = 1, b = 0.', `جرّب النسبية للعداد أولاً دائماً؛ هذا الـ ${c('disp')} داخل ${c('−2048..2047')}، إذن ${c('p = 1, b = 0')}.`));
+    else if (nb.b) miss('bp', 'base', T(`PC-relative would need disp = ${pr.ta! - (pr.loc + pr.len)}, outside −2048..2047, so the assembler uses B: b = 1, p = 0.`, `النسبية بعداد البرامج تحتاج ${c(`disp = ${pr.ta! - (pr.loc + pr.len)}`)} وهذا خارج ${c('−2048..2047')}، فيستخدم المجمّع ${c('B')}: ${c('b = 1, p = 0')}.`));
+    else if (nb.p) miss('bp', 'pc-first', T('Always try PC-relative first; this disp fits −2048..2047, so p = 1, b = 0.', `جرّب النسبية بعداد البرامج أولاً دائماً؛ هذا الـ ${c('disp')} داخل ${c('−2048..2047')}، إذن ${c('p = 1, b = 0')}.`));
     else miss('bp', 'direct', pr.format === 4 ? T('Format 4 holds the full address: b = p = 0.', `format 4 يحمل العنوان كاملاً: ${c('b = p = 0')}.`) : T('#number is not an address, so no PC or B: b = p = 0.', `${c('#رقم')} ليس عنواناً، فلا ${c('PC')} ولا ${c('B')}: ${c('b = p = 0')}.`));
     if (a.e === nb.e) ok.e = true;
     else miss('e', 'e', nb.e ? T('Format 4: e = 1.', `format 4: ${c('e = 1')}.`) : T('Format 3: e = 0.', `format 3: ${c('e = 0')}.`));
@@ -225,7 +225,7 @@ export function check(pr: Problem, a: Answer, mode: 'encode' | 'decode', lang: L
       else miss('value', 'disp', T(`disp = TA − PC = ${hex(pr.ta)} − ${hex(pc)} = ${d} → ${hex(want, 3)}.`, `${c(`disp = TA − PC = ${hex(pr.ta)} − ${hex(pc)} = ${d} → ${hex(want, 3)}`)}.`));
     } else if (pr.ta !== undefined && nb.b) {
       const pcd = (pr.ta - (pr.loc + pr.len)) & 0xfff;
-      if (got === pcd) miss('value', 'base', T(`That is the PC-relative disp, which does not fit. Use B: disp = TA − B = ${hex(pr.ta)} − ${hex(pr.base!)} = ${hex(want, 3)}.`, `هذا الـ ${c('disp')} النسبي للعداد، وهو لا يصلح. استخدم ${c('B')}: ${c(`disp = TA − B = ${hex(pr.ta)} − ${hex(pr.base!)} = ${hex(want, 3)}`)}.`));
+      if (got === pcd) miss('value', 'base', T(`That is the PC-relative disp, which does not fit. Use B: disp = TA − B = ${hex(pr.ta)} − ${hex(pr.base!)} = ${hex(want, 3)}.`, `هذا الـ ${c('disp')} النسبي بعداد البرامج، وهو لا يصلح. استخدم ${c('B')}: ${c(`disp = TA − B = ${hex(pr.ta)} − ${hex(pr.base!)} = ${hex(want, 3)}`)}.`));
       else miss('value', 'disp', T(`disp = TA − B = ${hex(pr.ta)} − ${hex(pr.base!)} = ${hex(want, 3)}.`, `${c(`disp = TA − B = ${hex(pr.ta)} − ${hex(pr.base!)} = ${hex(want, 3)}`)}.`));
     } else if (pr.ta === undefined && name !== 'RSUB') {
       const dec = parseInt(operand.replace('#', ''), 10);
@@ -259,8 +259,8 @@ export const MISTAKE_NAMES: Record<string, [string, string]> = {
   'pc-next': ['Used LOC instead of PC (next instruction)', 'استخدام LOC بدل PC (التعليمة التالية)'],
   twos: ["Negative disp not in two's complement", 'disp سالب بدون المتمم الثنائي'],
   order: ['Subtracted PC − TA instead of TA − PC', 'طرح PC − TA بدل TA − PC'],
-  base: ['Used PC-relative when it does not fit', 'استخدام النسبية للعداد وهي لا تصلح'],
-  'pc-first': ['Did not try PC-relative first', 'عدم تجربة النسبية للعداد أولاً'],
+  base: ['Used PC-relative when it does not fit', 'استخدام النسبية بعداد البرامج وهي لا تصلح'],
+  'pc-first': ['Did not try PC-relative first', 'عدم تجربة النسبية بعداد البرامج أولاً'],
   'dec-hex': ['Wrote a decimal number as if it were hex', 'كتابة رقم عشري كأنه hex'],
   ni: ['n i bits (#, @)', 'البتان n i (# و @)'],
   x: ['x bit (,X)', 'البت x (,X)'],

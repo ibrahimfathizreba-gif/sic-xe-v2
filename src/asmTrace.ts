@@ -82,7 +82,7 @@ export function buildTrace(src: string, lang: Lang = 'en'): AsmTrace {
     } else if (m === 'BASE' || m === 'NOBASE') {
       step.rule = T('+0: a note to the assembler, takes no memory', `${c('+0')}: ملاحظة للمجمّع فقط، لا تأخذ مكاناً في الذاكرة`);
       step.say = T(`${m} only tells the assembler what B will hold for base-relative addressing. It is not an instruction, so LOCCTR does not move.`,
-        `${c(m)} تخبر المجمّع فقط بقيمة ${c('B')} للعنونة النسبية للقاعدة. ليست تعليمة، لذلك ${c('LOCCTR')} لا يتغير.`);
+        `${c(m)} تخبر المجمّع فقط بقيمة ${c('B')} للعنونة النسبية بالقاعدة. ليست تعليمة، لذلك ${c('LOCCTR')} لا يتغير.`);
     } else if (m === 'WORD') step.rule = T('+3: WORD is one 3-byte word', `${c('+3')}: ${c('WORD')} كلمة واحدة من ${c(3)} بايت`);
     else if (m === 'RESW') step.rule = T(`+3 × ${l.operand} = +${n}: RESW reserves words`, `${c(`+3 × ${l.operand} = +${n}`)}: ${c('RESW')} تحجز كلمات`);
     else if (m === 'RESB') step.rule = T(`+${l.operand}: RESB reserves bytes`, `${c(`+${l.operand}`)}: ${c('RESB')} تحجز بايتات`);
@@ -137,10 +137,10 @@ export function buildTrace(src: string, lang: Lang = 'en'): AsmTrace {
     } else if (m === 'BASE') {
       baseAddr = sym.get(l.operand ?? '') ?? null; baseSym = l.operand ?? '';
       step.say = T(`From here on the assembler may use base-relative addressing, assuming B = ${baseSym} = ${baseAddr === null ? '?' : h(baseAddr)}.`,
-        `من هنا يمكن للمجمّع استخدام العنونة النسبية للقاعدة، على افتراض ${c(`B = ${baseSym} = ${baseAddr === null ? '?' : h(baseAddr)}`)}.`);
+        `من هنا يمكن للمجمّع استخدام العنونة النسبية بالقاعدة، على افتراض ${c(`B = ${baseSym} = ${baseAddr === null ? '?' : h(baseAddr)}`)}.`);
     } else if (m === 'NOBASE') {
       baseAddr = null;
-      step.say = T('Base-relative addressing is switched off again.', 'أُوقفت العنونة النسبية للقاعدة.');
+      step.say = T('Base-relative addressing is switched off again.', 'أُوقفت العنونة النسبية بالقاعدة.');
     } else if (m === 'RESW' || m === 'RESB') {
       step.say = T(`${m} produces no object code; the space is just skipped. Because the next code is not right after the previous code, the current T record is closed here.`,
         `${c(m)} لا تنتج كود آلة؛ المساحة تُترك فقط. ولأن الكود التالي لا يأتي مباشرة بعد السابق، يُغلق سجل ${c('T')} الحالي هنا.`);
@@ -215,8 +215,8 @@ export function encodeLine(l: ListingLine, sym: Map<string, number>, baseAddr: n
       say(name === 'RSUB' ? T('RSUB has no operand: n i = 1 1 and everything else is 0.', `${c('RSUB')} بدون معامل: ${c('n i = 1 1')} وكل الباقي ${c(0)}.`)
         : mode === 'immediate' ? T('The operand starts with #: immediate, so n i = 0 1.', `المعامل يبدأ بـ ${c('#')}: عنونة فورية، إذن ${c('n i = 0 1')}.`)
         : mode === 'indirect' ? T('The operand starts with @: indirect, so n i = 1 0.', `المعامل يبدأ بـ ${c('@')}: عنونة غير مباشرة، إذن ${c('n i = 1 0')}.`)
-        : T('No # or @: simple addressing, so n i = 1 1.', `لا يوجد ${c('#')} ولا ${c('@')}: عنونة بسيطة، إذن ${c('n i = 1 1')}.`), 'ni');
-      if (name !== 'RSUB') say(indexed ? T('The operand ends with ,X: indexed, so x = 1.', `المعامل ينتهي بـ ${c(',X')}: عنونة فهرسية، إذن ${c('x = 1')}.`)
+        : T('No # or @: simple addressing, so n i = 1 1.', `لا يوجد ${c('#')} ولا ${c('@')}: عنونة مباشرة، إذن ${c('n i = 1 1')}.`), 'ni');
+      if (name !== 'RSUB') say(indexed ? T('The operand ends with ,X: indexed, so x = 1.', `المعامل ينتهي بـ ${c(',X')}: عنونة دليلية، إذن ${c('x = 1')}.`)
         : T('No ,X: x = 0.', `لا يوجد ${c(',X')}: إذن ${c('x = 0')}.`), 'x');
 
       let value = 0;
@@ -238,12 +238,12 @@ export function encodeLine(l: ListingLine, sym: Map<string, number>, baseAddr: n
           if (nb.p) {
             value = d & 0xfff;
             say(T(`disp = TA − PC = ${h(ta)} − ${h(pc)} = ${d} (decimal)${d < 0 ? `, written in 12-bit two's complement as ${hex(value, 3)}` : ` = ${hex(value, 3)} hex`}. It is inside −2048..2047, so PC-relative: p = 1, b = 0.`,
-              `${c(`disp = TA − PC = ${h(ta)} − ${h(pc)} = ${d}`)} (عشري)${d < 0 ? `، ويُكتب بالمتمم الثنائي في ${c(12)} بت: ${c(hex(value, 3))}` : ` = ${c(hex(value, 3))} hex`}. داخل المدى ${c('−2048..2047')}، إذن نسبية للعداد: ${c('p = 1, b = 0')}.`), 'disp');
+              `${c(`disp = TA − PC = ${h(ta)} − ${h(pc)} = ${d}`)} (عشري)${d < 0 ? `، ويُكتب بالمتمم الثنائي في ${c(12)} بت: ${c(hex(value, 3))}` : ` = ${c(hex(value, 3))} hex`}. داخل المدى ${c('−2048..2047')}، إذن نسبية بعداد البرامج: ${c('p = 1, b = 0')}.`), 'disp');
           } else if (nb.b) {
             const bd = ta - (baseAddr ?? 0);
             value = bd & 0xfff;
             say(T(`PC-relative would need disp = ${d} (decimal), outside −2048..2047. So try base-relative with B = ${baseSym} = ${h(baseAddr ?? 0)}: disp = TA − B = ${h(ta)} − ${h(baseAddr ?? 0)} = ${bd} (decimal) = ${hex(value, 3)} hex, inside 0..4095: b = 1, p = 0.`,
-              `النسبية للعداد تحتاج ${c(`disp = ${d}`)} (عشري)، وهذا خارج ${c('−2048..2047')}. نجرب النسبية للقاعدة مع ${c(`B = ${baseSym} = ${h(baseAddr ?? 0)}`)}: ${c(`disp = TA − B = ${h(ta)} − ${h(baseAddr ?? 0)} = ${bd}`)} (عشري) = ${c(hex(value, 3))} hex، داخل ${c('0..4095')}: ${c('b = 1, p = 0')}.`), 'disp');
+              `النسبية بعداد البرامج تحتاج ${c(`disp = ${d}`)} (عشري)، وهذا خارج ${c('−2048..2047')}. نجرب النسبية بالقاعدة مع ${c(`B = ${baseSym} = ${h(baseAddr ?? 0)}`)}: ${c(`disp = TA − B = ${h(ta)} − ${h(baseAddr ?? 0)} = ${bd}`)} (عشري) = ${c(hex(value, 3))} hex، داخل ${c('0..4095')}: ${c('b = 1, p = 0')}.`), 'disp');
           } else value = ta & 0xfff;
         }
       }

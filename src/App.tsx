@@ -21,11 +21,11 @@ const Story = lazy(() => import('./story/Story.tsx'));
 const Machine3D = lazy(() => import('./Machine3D.tsx'));
 
 const REGS: [RegisterId, string, string][] = [
-  ['A', 'Accumulator', 'المركم'], ['X', 'Index', 'الفهرسة'], ['L', 'Return address', 'عنوان الرجوع'], ['B', 'Base', 'القاعدة'],
+  ['A', 'Accumulator', 'المركم'], ['X', 'Index', 'الدليل'], ['L', 'Return address', 'عنوان الرجوع'], ['B', 'Base', 'القاعدة'],
   ['S', 'General', 'عام'], ['T', 'General', 'عام'], ['PC', 'Next instruction', 'التعليمة التالية'], ['SW', 'Status word', 'كلمة الحالة'],
 ];
 const CC: Record<ConditionCode, [string, string]> = { LT: ['Less than', 'أصغر من'], EQ: ['Equal', 'يساوي'], GT: ['Greater than', 'أكبر من'] };
-const FLAGS = [['n', 'Indirect', 'غير مباشر'], ['i', 'Immediate', 'فوري'], ['x', 'Indexed', 'فهرسي'], ['b', 'Base', 'قاعدة'], ['p', 'PC-rel', 'نسبي للعداد'], ['e', 'Extended', 'ممتد']] as const;
+const FLAGS = [['n', 'Indirect', 'غير مباشر'], ['i', 'Immediate', 'فوري'], ['x', 'Indexed', 'دليلي'], ['b', 'Base', 'بالقاعدة'], ['p', 'PC-rel', 'بعداد البرامج'], ['e', 'Extended', 'موسّع']] as const;
 const SPEEDS = [{ k: 'slow', ms: 900 }, { k: 'normal', ms: 350 }, { k: 'fast', ms: 80 }] as const;
 const ZERO: Record<RegisterId, number> = { A: 0, X: 0, L: 0, B: 0, S: 0, T: 0, F: 0, PC: 0, SW: 1 };
 const SOURCES: [Source, 'srcAsm' | 'srcHex' | 'srcObj'][] = [['asm', 'srcAsm'], ['hex', 'srcHex'], ['obj', 'srcObj']];
