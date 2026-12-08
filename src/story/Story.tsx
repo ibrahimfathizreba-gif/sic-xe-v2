@@ -456,7 +456,7 @@ export default function StoryPage({ lang, setLang, onOpenLab }: Props) {
   // 8 · loader
   const chLoader = useMemo(() => (
     <section className="st-ch" {...layer(CH.LOADER)}>
-      <div className="st-copy st-tl slim">
+      <div className="st-copy st-tl slim plate">
         <Head h={tx(T.loader.h)} m={tx(T.loader.m)} a={0.1} z={2} />
         <p className="st-p sb" style={when(0.16, 2)}><Rich s={tx(T.loader.p)} /></p>
       </div>
