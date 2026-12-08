@@ -466,7 +466,7 @@ export default function StoryPage({ lang, setLang, onOpenLab }: Props) {
   // 9 · run
   const chRun = useMemo(() => (
     <section className="st-ch" {...layer(CH.RUN)}>
-      <div className="st-copy st-tl slim">
+      <div className="st-copy st-tl slim plate">
         <Head h={tx(T.run.h)} m={`A = ${aNow}`} a={0.01} z={2} />
         <div className="st-now sb" style={when(0.04)}>
           <small>{tx(T.run.step)} {rs + 1} {tx(UI.of)} {N}</small>

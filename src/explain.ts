@@ -60,7 +60,7 @@ function explainAr(d: D): string {
   const m = d.mnemonic.replace('+', '');
   const ta = d.targetAddress ?? 0;
   const v = d.operandValue ?? d.dispOrAddr ?? 0;
-  const at = ltr(`0x${hex(ta)}`);
+  const at = ltr(hex(ta)); // plain hex, as in the course and the rest of the site (no 0x)
   const src =
     d.addressingMode === 'immediate' ? `الرقم ${ltr(v)}`
     : d.addressingMode === 'indirect' ? `القيمة التي يشير إليها العنوان ${at}`

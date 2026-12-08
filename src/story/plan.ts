@@ -72,6 +72,8 @@ export function stops(nLines: number, nFrames: number): number[] {
   out.push(at(CH.LOADER, 0.97));
   const run = (s: number) => at(CH.RUN, RUNSPAN[0] + ((s + 0.97) / nFrames) * (RUNSPAN[1] - RUNSPAN[0]));
   for (const s of [0, 1, 2, 3, 4]) if (s < nFrames) out.push(run(s));
+  // the last TIX of the loop: X reaches LIMIT and CC becomes EQ, which is why the next JLT falls through
+  if (nFrames > 3) out.push(run(nFrames - 4));
   for (let s = 7; s < nFrames - 2; s += 3) out.push(run(s));
   if (nFrames > 6) out.push(run(nFrames - 2));
   out.push(run(nFrames - 1));
